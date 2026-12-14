@@ -1,0 +1,28 @@
+# A config for the public Chinook sample database (a small music shop).
+# Put this file next to Chinook_Sqlite.sqlite from
+# https://github.com/lerocha/chinook-database/releases
+
+database = "Chinook_Sqlite.sqlite"
+name = "music-shop"
+description = "A small music shop: albums, tracks, customers, invoices."
+
+max_rows = 50          # rows in one answer, at most
+max_seconds = 5        # a slower query is stopped
+max_text = 500         # longer texts are cut
+sql = true             # adds run_query: free SELECT over the tables below
+# log = "calls.jsonl"  # one line per call; it keeps the filter values, so treat it as private
+
+[tables.Customer]
+description = "One row per customer."
+hide = ["Address", "PostalCode", "Fax", "SupportRepId"]
+mask = ["Email", "Phone"]
+
+[tables.Invoice]
+description = "One row per sale. Total is in dollars."
+hide = ["BillingAddress", "BillingPostalCode"]
+
+[tables.InvoiceLine]
+[tables.Track]
+[tables.Album]
+[tables.Artist]
+[tables.Genre]
